@@ -37,10 +37,8 @@ const config = {
 
   scripts: [
     {
-      src: "https://analytics.umami.is/script.js",
-      async: true,
+      src: "https://davidhu.io/analytics.js",
       defer: true,
-      "data-website-id": "c4e74a60-fb22-4a29-89a9-aa96e328adc5",
     },
   ],
 
@@ -59,10 +57,6 @@ const config = {
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
-        },
-        gtag: {
-          trackingID: "G-CQWQ1VCWD7",
-          anonymizeIP: true,
         },
       }),
     ],
