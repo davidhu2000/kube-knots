@@ -5,11 +5,11 @@ on:
 
 jobs:
   cargo-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.11.0
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: actions-rs/toolchain@v1
         with:
           toolchain: 1.68.0
@@ -34,11 +34,16 @@ jobs:
         app:
           - kube-knots
           - docs
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: setup node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm install --global yarn
+      - name: cache yarn
+        uses: actions/setup-node@v4
         with:
           node-version: 18
           cache: yarn
